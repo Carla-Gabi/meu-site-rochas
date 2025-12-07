@@ -1,0 +1,88 @@
+index.html
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Sistema de Amostras de Rochas</title>
+
+  <!-- LINK DO CSS -->
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+  <header>
+    <h1>Sistema de Cadastro de Amostras de Rochas</h1>
+    <div class="small">Offline • Armazenamento local</div>
+  </header>
+
+  <main class="container">
+    <section class="card">
+      <form id="sampleForm">
+        <div>
+          <label for="name">Nome da amostra</label>
+          <input id="name" name="name" type="text" required placeholder="Ex: Basalto - Afirmação" />
+
+          <label for="type" style="margin-top:8px">Tipo</label>
+          <select id="type" name="type">
+            <option value="Ígnea">Ígnea</option>
+            <option value="Sedimentar">Sedimentar</option>
+            <option value="Metamórfica">Metamórfica</option>
+          </select>
+
+          <label for="location" style="margin-top:8px">Local de coleta</label>
+          <input id="location" name="location" type="text" placeholder="Cidade, coordenadas ou descrição breve" />
+
+          <label for="description" style="margin-top:8px">Descrição / Observações</label>
+          <textarea id="description" name="description" placeholder="Textura, cor, presença de minerais, etc."></textarea>
+
+          <div class="controls">
+            <button type="submit">Salvar amostra</button>
+            <button type="button" class="ghost" id="clearBtn">Limpar formulário</button>
+            <div id="formMode" class="small" style="margin-left:auto">Novo</div>
+          </div>
+        </div>
+
+        <div>
+          <label>Imagem da amostra</label>
+          <div class="img-wrap">
+            <input id="imageInput" type="file" accept="image/*" />
+            <div id="previewWrap" class="preview">Nenhuma imagem</div>
+
+            <label class="small" style="margin-top:6px">Export / Import</label>
+            <div class="controls">
+              <button type="button" id="exportBtn">Exportar JSON</button>
+              <button type="button" id="importBtn" class="ghost">Importar JSON</button>
+              <input type="file" id="importFile" accept="application/json" style="display:none" />
+            </div>
+          </div>
+        </div>
+
+      </form>
+    </section>
+
+    <section class="card">
+      <div class="toolbar">
+        <input id="search" class="search" placeholder="Pesquisar por nome, local ou descrição" />
+        <select id="filterType">
+          <option value="">Todos os tipos</option>
+          <option value="Ígnea">Ígnea</option>
+          <option value="Sedimentar">Sedimentar</option>
+          <option value="Metamórfica">Metamórfica</option>
+        </select>
+        <button id="clearStorage" class="ghost">Apagar tudo</button>
+      </div>
+
+      <div class="samples-grid" id="samplesGrid"></div>
+    </section>
+
+  </main>
+
+  <footer>
+    <div class="small">Criado como ferramenta educativa — dados armazenados apenas neste navegador.</div>
+  </footer>
+
+  <!-- SCRIPT EXTERNO -->
+  <script src="script.js"></script>
+</body>
+</html>
